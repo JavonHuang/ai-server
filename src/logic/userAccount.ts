@@ -118,7 +118,7 @@ const insertUserAccount = async (data: Partial<UserAccountModel> & {
   certificates?: any[]
   workExperiences?: any[]
 }) => {
-  // try {
+  try {
     const now = BigInt(Date.now())
 
     // 使用 Prisma 事务保证用户和子表数据的原子性
@@ -145,32 +145,33 @@ const insertUserAccount = async (data: Partial<UserAccountModel> & {
 
       // 批量插入子表数据
       const tasks: Promise<any>[] = []
+      const userId = created.id
 
       if (data.emergencyContacts?.length) {
         for (const item of data.emergencyContacts) {
           tasks.push(tx.emergencyContact.create({
-            data: { ...item, userId: created.id, status: 1, createdTime: now, updatedTime: now }
+            data: { ...item, userId, status: 1, createdTime: now, updatedTime: now }
           }))
         }
       }
       if (data.educationRecords?.length) {
         for (const item of data.educationRecords) {
           tasks.push(tx.educationRecord.create({
-            data: { ...item, userId: created.id, status: 1, createdTime: now, updatedTime: now }
+            data: { ...item, userId, status: 1, createdTime: now, updatedTime: now }
           }))
         }
       }
       if (data.certificates?.length) {
         for (const item of data.certificates) {
           tasks.push(tx.userCertificate.create({
-            data: { ...item, userId: created.id, status: 1, createdTime: now, updatedTime: now }
+            data: { ...item, userId, status: 1, createdTime: now, updatedTime: now }
           }))
         }
       }
       if (data.workExperiences?.length) {
         for (const item of data.workExperiences) {
           tasks.push(tx.userWorkExperience.create({
-            data: { ...item, userId: created.id, status: 1, createdTime: now, updatedTime: now }
+            data: { ...item, userId, status: 1, createdTime: now, updatedTime: now }
           }))
         }
       }
@@ -183,12 +184,12 @@ const insertUserAccount = async (data: Partial<UserAccountModel> & {
     })
 
     return new BodyResult(null, 200).result()
-  // } catch (error: any) {
-  //   if (error.code === 'P2002') {
-  //     return new BodyResult(null, 1003).result() // 1003: 账号已存在
-  //   }
-  //   return new BodyResult(error, 1004).result() // 1004: 创建失败
-  // }
+  } catch (error: any) {
+    if (error.code === 'P2002') {
+      return new BodyResult(null, 1003).result() // 1003: 账号已存在
+    }
+    return new BodyResult(null, 1004).result() // 1004: 创建失败
+  }
 }
 
 /**

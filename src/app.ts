@@ -60,6 +60,7 @@ app.use((ctx, next) => {
     }});
  });   
 
+ ///全局异常监听
  app.use( async (ctx, next) => {
   try {
     await next();
