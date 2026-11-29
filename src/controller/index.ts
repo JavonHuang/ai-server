@@ -1,10 +1,10 @@
 import Router from 'koa-router'
-import userAccountContrller from './userAccountContrller'
+import userAccountController from './userAccountController'
 import menuController from './menuController'
 
 const router =new Router()
 
-router.use('/userAccount',userAccountContrller)
+router.use('/userAccount',userAccountController)
 router.use('/menu',menuController)
 
 export default router

@@ -41,6 +41,8 @@ const formatMenuNode = (menu: MenuModel): MenuTreeNode => {
     status: String(menu.status),
     visible: String(menu.visible),
     remark: menu.remark,
+    createdBy: menu.createdBy,
+    updatedBy: menu.updatedBy,
     createdTime: safeBigInt(menu.createdTime),
     updatedTime: safeBigInt(menu.updatedTime),
     children: []

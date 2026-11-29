@@ -16,24 +16,11 @@ const router = new Router()
  */
 router.post('/login', validate(loginSchema, 'body'), async (ctx: any) => {
   const bodyParam: any = ctx.request.body
-  const userInfo: UserAccountModel = {
-    id: '',
-    password: bodyParam.password,
+  const userInfo: Partial<UserAccountModel> = {
     userAccount: bodyParam.userAccount,
-    userName: bodyParam.userName,
-    email: null,
-    phone: null,
-    avatar: null,
-    education: null,
-    graduateSchool: null,
-    age: null,
-    birthday: null,
-    biography: null,
-    status: 0,
-    createdTime: BigInt(Date.now()),
-    updatedTime: BigInt(Date.now())
+    password: bodyParam.password,
   }
-  const params: PageVO<UserAccountModel> = new PageVO<UserAccountModel>(userInfo, bodyParam.currentPage, bodyParam.pageSize)
+  const params: PageVO<Partial<UserAccountModel>> = new PageVO<Partial<UserAccountModel>>(userInfo, bodyParam.currentPage, bodyParam.pageSize)
   const result = await userAccountLogic.loginAccount(params)
   ctx.body = result
 })

@@ -96,6 +96,7 @@ export const updateUserWorkExperience = async (id: string, data: {
   if (data.contactName !== undefined) updateData.contactName = data.contactName
   if (data.contactPhone !== undefined) updateData.contactPhone = data.contactPhone
   if (data.status !== undefined) updateData.status = data.status
+  updateData.updatedTime = BigInt(Date.now())
 
   return prisma.userWorkExperience.update({ where: { id }, data: updateData })
 }

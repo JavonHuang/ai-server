@@ -89,6 +89,7 @@ export const updateUserCertificate = async (id: string, data: {
   if (data.verifyUrl !== undefined) updateData.verifyUrl = data.verifyUrl
   if (data.attachmentUrl !== undefined) updateData.attachmentUrl = data.attachmentUrl
   if (data.status !== undefined) updateData.status = data.status
+  updateData.updatedTime = BigInt(Date.now())
 
   return prisma.userCertificate.update({ where: { id }, data: updateData })
 }

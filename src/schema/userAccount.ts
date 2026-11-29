@@ -45,7 +45,7 @@ const educationRecordItemSchema = Joi.object({
   startTime: Joi.number().integer().min(0).required(),
   endTime: Joi.number().integer().min(0).allow(null),
   schoolName: Joi.string().max(200).required(),
-  educationLevel: Joi.string().max(50).required(),
+  educationLevel: Joi.string().max(20).required(),
   degree: Joi.string().max(50).allow(null, ''),
   major: Joi.string().max(100).allow(null, ''),
   isCurrent: Joi.number().valid(0, 1),

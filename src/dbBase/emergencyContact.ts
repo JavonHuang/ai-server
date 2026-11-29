@@ -73,6 +73,7 @@ export const updateEmergencyContact = async (id: string, data: {
   if (data.phone !== undefined) updateData.phone = data.phone
   if (data.address !== undefined) updateData.address = data.address
   if (data.status !== undefined) updateData.status = data.status
+  updateData.updatedTime = BigInt(Date.now())
 
   return prisma.emergencyContact.update({ where: { id }, data: updateData })
 }

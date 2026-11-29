@@ -83,6 +83,7 @@ export const updateMenu = async (id: string, data: Partial<MenuModel>) => {
   if (data.status !== undefined) updateData.status = Number(data.status)
   if (data.visible !== undefined) updateData.visible = Number(data.visible)
   if (data.remark !== undefined) updateData.remark = data.remark
+  updateData.updatedTime = BigInt(Date.now())
 
   return prisma.menu.update({ where: { id }, data: updateData })
 }

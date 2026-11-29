@@ -29,7 +29,11 @@ export const findUserAccountPage = async (data: Partial<UserAccountModel>, start
     where,
     skip: startIndex,
     take: pageSize,
-    orderBy: { createdTime: 'desc' }
+    orderBy: { createdTime: 'desc' },
+    include: {
+      createdByUser: { select: { id: true, userName: true } },
+      updatedByUser: { select: { id: true, userName: true } },
+    }
   })
 
   return { total, list }
@@ -51,6 +55,7 @@ export const createUserAccount = async (data: Partial<UserAccountModel>) => {
       status: data.status ?? 1,
       createdTime: now,
       updatedTime: now
+      // 注意：表结构中尚未添加 createdBy 和 updatedBy 字段，添加后需要补充
     }
   })
 }
@@ -66,6 +71,7 @@ export const updateUserAccount = async (id: string, data: Partial<UserAccountMod
   if (data.phone !== undefined) updateData.phone = data.phone
   if (data.avatar !== undefined) updateData.avatar = data.avatar
   if (data.status !== undefined) updateData.status = Number(data.status)
+  updateData.updatedTime = BigInt(Date.now())
 
   return prisma.userAccount.update({ where: { id }, data: updateData })
 }

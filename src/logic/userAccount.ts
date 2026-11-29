@@ -1,6 +1,7 @@
 import { miniToken } from '@/token'
 import { BodyResult } from '@/utils/bodyResult'
 import { PageVO } from '@/utils/pageVO'
+import { safeBigInt } from './common'
 import {
   findUserByAccountAndPassword,
   findUserAccountPage,
@@ -16,7 +17,7 @@ import { prisma } from '@/utils/prisma'
 import type { UserAccountModel } from '@/generated/prisma/models/UserAccount'
 import type { EmergencyContactModel } from '@/generated/prisma/models/EmergencyContact'
 
-const loginAccount = async (params: PageVO<UserAccountModel>) => {
+const loginAccount = async (params: PageVO<Partial<UserAccountModel>>) => {
   const userInfo = await findUserByAccountAndPassword(
     params.data?.userAccount || '',
     params.data?.password || ''
@@ -94,12 +95,16 @@ const userAccountPageList = async (params: PageVO<Partial<UserAccountModel>>) =>
     params.pageSize
   )
 
-  // 移除密码字段
+  // 移除密码字段，提取创建人和修改人名称
   const safeList = list.map(user => {
-    const { password, ...safeUser } = user
+    const { password, createdByUser, updatedByUser, ...safeUser } = user as any
     return {
       ...safeUser,
-      status: String(safeUser.status)
+      status: String(safeUser.status),
+      createdTime: safeBigInt(safeUser.createdTime),
+      updatedTime: safeBigInt(safeUser.updatedTime),
+      createByName: createdByUser?.userName ?? '',
+      updateByName: updatedByUser?.userName ?? '',
     }
   })
 

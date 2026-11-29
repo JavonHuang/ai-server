@@ -14,10 +14,14 @@ model EmergencyContact {
   address     String?  @map("address") @db.VarChar(500)
   /// 状态: 1=启用, 0=禁用
   status      Int      @default(1) @db.TinyInt
+  /// 创建人ID
+  createdBy   String?  @map("created_by") @db.VarChar(50)
   /// 创建时间（毫秒时间戳）
-  createdTime BigInt @map("created_time")
+  createdTime BigInt   @map("created_time")
+  /// 修改人ID
+  updatedBy   String?  @map("updated_by") @db.VarChar(50)
   /// 更新时间（毫秒时间戳）
-  updatedTime BigInt @map("updated_time")
+  updatedTime BigInt   @map("updated_time")
 
   @@index([userId])
   @@map("emergency_contact")

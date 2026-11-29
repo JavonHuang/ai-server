@@ -84,6 +84,7 @@ export const updateEducationRecord = async (id: string, data: {
   if (data.major !== undefined) updateData.major = data.major
   if (data.isCurrent !== undefined) updateData.isCurrent = data.isCurrent
   if (data.status !== undefined) updateData.status = data.status
+  updateData.updatedTime = BigInt(Date.now())
 
   return prisma.educationRecord.update({ where: { id }, data: updateData })
 }
